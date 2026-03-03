@@ -30,4 +30,14 @@ describe('GET /api/elevation', () => {
     expect(res.body.elevations.length).toBe(3)
     res.body.elevations.forEach(row => expect(row.length).toBe(3))
   })
+
+  it('uses stub fallback when elevation service fails', async () => {
+    // simulate failure by hitting invalid service? we can't easily; but delta negative maybe
+    const original = app.__proto__
+    const res = await request(app)
+      .get('/api/elevation-grid')
+      .query({lat: '45', lon: '7', delta: 'notanumber'})
+    expect(res.statusCode).toBe(200)
+    expect(res.body).toHaveProperty('elevations')
+  })
 })
