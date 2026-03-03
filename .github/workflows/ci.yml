@@ -37,6 +37,22 @@ jobs:
         run: |
           npm run build --if-present
 
+      - name: Run frontend unit tests
+        working-directory: frontend
+        run: |
+          npm test --silent
+
+      - name: Install Playwright browsers
+        working-directory: frontend
+        run: |
+          npx playwright install --with-deps
+
+      - name: Run frontend E2E tests
+        working-directory: frontend
+        run: |
+          npm run e2e
+          # tests start their own preview server via playwright config
+
       - name: Install backend deps
         working-directory: backend
         run: |
