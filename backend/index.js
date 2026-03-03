@@ -18,4 +18,9 @@ app.get('/api/elevation', async (req, res) => {
   res.json({lat, lon, elevation: elev})
 })
 
-app.listen(port, ()=> console.log(`Backend listening on ${port}`))
+if(require.main === module){
+  // only start server when run directly
+  app.listen(port, ()=> console.log(`Backend listening on ${port}`))
+}
+
+module.exports = app
