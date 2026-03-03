@@ -19,4 +19,15 @@ describe('GET /api/elevation', () => {
     expect(res.body).toHaveProperty('elevation')
     expect(typeof res.body.elevation).toBe('number')
   })
+
+  it('returns a 3x3 elevation grid', async () => {
+    const res = await request(app)
+      .get('/api/elevation-grid')
+      .query({lat: '45', lon: '7', delta: '0.0001'})
+    expect(res.statusCode).toBe(200)
+    expect(res.body).toHaveProperty('elevations')
+    expect(Array.isArray(res.body.elevations)).toBe(true)
+    expect(res.body.elevations.length).toBe(3)
+    res.body.elevations.forEach(row => expect(row.length).toBe(3))
+  })
 })
